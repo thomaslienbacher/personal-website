@@ -19,5 +19,10 @@ www/favicon-32x32.png: template/favicon.svg
 www/favicon-48x48.png: template/favicon.svg
 	inkscape --export-filename=$@ --export-width=48 $<
 
+install: all
+	@echo "make install requires root"
+	id
+	cp -rv www/* /var/www/html/
+
 clean:
 	rm -fv www/index.html www/favicon*.png
